@@ -17,6 +17,14 @@ function isValidTelegramButtonUrl(urlStr) {
   }
 }
 
+function getCleanWebAppUrl(chatId) {
+  let baseUrl = process.env.WEBAPP_URL || 'https://localhost:5173';
+  if (baseUrl.endsWith('/')) {
+    baseUrl = baseUrl.slice(0, -1);
+  }
+  return `${baseUrl}/webapp?telegram_id=${chatId}`;
+}
+
 const initBot = () => {
   const token = process.env.BOT_TOKEN;
   if (!token) {
@@ -34,7 +42,7 @@ const initBot = () => {
       const user = await User.findOne({ telegram_id: chatId }).populate('branch_id');
       if (user) {
         if (user.status === 'active') {
-          const webAppUrl = `${process.env.WEBAPP_URL || 'https://localhost:5173'}/webapp?telegram_id=${chatId}`;
+          const webAppUrl = getCleanWebAppUrl(chatId);
           const isHttps = webAppUrl.startsWith('https://');
           const isBtnUrlValid = isValidTelegramButtonUrl(webAppUrl);
 
@@ -202,7 +210,7 @@ const initBot = () => {
 const sendApprovalNotification = async (telegramId, userName, branchName) => {
   if (!bot) return;
   try {
-    const webAppUrl = `${process.env.WEBAPP_URL || 'https://localhost:5173'}/webapp?telegram_id=${telegramId}`;
+    const webAppUrl = getCleanWebAppUrl(telegramId);
     const isHttps = webAppUrl.startsWith('https://');
     const isBtnUrlValid = isValidTelegramButtonUrl(webAppUrl);
 
