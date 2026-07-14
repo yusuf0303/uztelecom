@@ -165,6 +165,21 @@ export default function Employees() {
             >
               Tasdiqlanganlar
             </button>
+            <button
+              onClick={() => setActiveTab('inactive')}
+              className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'inactive'
+                  ? 'bg-white text-slate-800 shadow-sm'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              Bloklanganlar
+              {employees.filter(e => e.status === 'inactive').length > 0 && (
+                <span className="ml-2 bg-red-500 text-white font-black text-[10px] px-2 py-0.5 rounded-full">
+                  {employees.filter(e => e.status === 'inactive').length}
+                </span>
+              )}
+            </button>
           </div>
 
           {/* Search bar */}
@@ -246,13 +261,30 @@ export default function Employees() {
                               Rad etish
                             </button>
                           </>
-                        ) : (
+                        ) : activeTab === 'active' ? (
                           <>
                             <button
                               onClick={() => handleStatusChange(emp._id, 'inactive', emp.branch_id?._id)}
                               className="bg-amber-50 text-amber-600 hover:bg-amber-100 px-3 py-2 rounded-xl text-[10px] font-bold flex items-center gap-1 transition-all"
                             >
                               Bloklash
+                            </button>
+                            <button
+                              onClick={() => handleDelete(emp._id)}
+                              className="p-2 text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                              title="Butunlay o'chirish"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              onClick={() => handleStatusChange(emp._id, 'active', emp.branch_id?._id)}
+                              className="bg-emerald-50 text-emerald-600 hover:bg-emerald-100 px-3.5 py-2 rounded-xl text-[10px] font-bold flex items-center gap-1.5 transition-all"
+                            >
+                              <UserCheck className="h-3.5 w-3.5" />
+                              Ruxsat berish
                             </button>
                             <button
                               onClick={() => handleDelete(emp._id)}
