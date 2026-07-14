@@ -241,15 +241,21 @@ export default function Reports() {
                       <td className="py-4 text-center font-bold text-slate-700">{formatDateTime(log.timestamp)}</td>
                       <td className="py-4 text-center">
                         {log.is_inside_geofence ? (
-                          <span className="inline-flex items-center gap-1 text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg font-bold">
+                          <span className="inline-flex items-center gap-1 text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg font-bold" title={`Masofa: ${log.distance_meters || 0}m`}>
                             <CheckCircle2 className="h-3.5 w-3.5" />
-                            Filial ichida
+                            Filial ichida ({log.distance_meters || 0}m)
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-red-600 bg-red-50 px-2 py-1 rounded-lg font-bold">
+                          <a 
+                            href={`https://www.google.com/maps?q=${log.latitude},${log.longitude}`} 
+                            target="_blank" 
+                            rel="noreferrer" 
+                            className="inline-flex items-center gap-1 text-red-600 bg-red-50 px-2 py-1 rounded-lg font-bold hover:bg-red-100 hover:scale-105 transition-all underline" 
+                            title={`Masofa: ${log.distance_meters || 0}m. Xaritada ko'rish uchun bosing.`}
+                          >
                             <AlertTriangle className="h-3.5 w-3.5 animate-pulse" />
-                            Tashqarida!
-                          </span>
+                            Tashqarida! ({log.distance_meters || 0}m)
+                          </a>
                         )}
                       </td>
                       <td className="py-4 text-center">

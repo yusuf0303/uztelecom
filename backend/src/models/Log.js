@@ -9,7 +9,8 @@ const logSchema = new mongoose.Schema({
   photo_url: { type: String, required: true },
   latitude: { type: Number, required: true },
   longitude: { type: Number, required: true },
-  is_inside_geofence: { type: Boolean, required: true }
+  is_inside_geofence: { type: Boolean, required: true },
+  distance_meters: { type: Number, default: 0 }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Log', logSchema);

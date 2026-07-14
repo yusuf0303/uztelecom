@@ -78,6 +78,7 @@ export default function Dashboard() {
     let lunchInTime = '-';
     let checkOutTime = '-';
     let violations = false;
+    let maxDistance = 0;
     let photoUrl = '';
 
     empLogs.forEach(l => {
@@ -85,7 +86,12 @@ export default function Dashboard() {
       if (l.type === 'lunch_out') lunchOutTime = formatTime(l.timestamp);
       if (l.type === 'lunch_in') lunchInTime = formatTime(l.timestamp);
       if (l.type === 'check_out') checkOutTime = formatTime(l.timestamp);
-      if (!l.is_inside_geofence) violations = true;
+      if (!l.is_inside_geofence) {
+        violations = true;
+        if (l.distance_meters > maxDistance) {
+          maxDistance = l.distance_meters;
+        }
+      }
       if (l.photo_url) photoUrl = l.photo_url;
     });
 
@@ -97,7 +103,7 @@ export default function Dashboard() {
       status = 'working';
     }
 
-    return { status, checkInTime, lunchOutTime, lunchInTime, checkOutTime, violations, photoUrl };
+    return { status, checkInTime, lunchOutTime, lunchInTime, checkOutTime, violations, maxDistance, photoUrl };
   };
 
   const formatTime = (isoString) => {
@@ -268,7 +274,7 @@ export default function Dashboard() {
                         {!log.is_inside_geofence && (
                           <span className="inline-flex items-center gap-0.5 bg-red-50 text-red-600 font-bold px-1.5 py-0.5 rounded-md text-[9px]">
                             <AlertTriangle className="h-2.5 w-2.5" />
-                            Hududdan tashqari
+                            Tashqarida ({log.distance_meters || 0}m)
                           </span>
                         )}
                       </div>
@@ -324,9 +330,12 @@ export default function Dashboard() {
                     </td>
                     <td className="py-4 text-center">
                       {emp.details.violations ? (
-                        <span className="inline-flex items-center justify-center text-red-600 bg-red-50 p-1.5 rounded-full hover:scale-105 transition-all" title="Filial geozonasidan tashqarida check-in qilingan!">
-                          <AlertTriangle className="h-4 w-4" />
-                        </span>
+                        <div className="flex flex-col items-center">
+                          <span className="inline-flex items-center justify-center text-red-600 bg-red-50 p-1.5 rounded-full hover:scale-105 transition-all animate-pulse" title={`Filial geozonasidan tashqarida check-in qilingan! Maksimal masofa: ${emp.details.maxDistance}m`}>
+                            <AlertTriangle className="h-4 w-4" />
+                          </span>
+                          <span className="text-[10px] font-bold text-red-500 mt-0.5">{emp.details.maxDistance}m</span>
+                        </div>
                       ) : emp.details.status !== 'absent' ? (
                         <span className="inline-flex items-center justify-center text-emerald-600 bg-emerald-50 p-1.5 rounded-full">
                           <CheckCircle2 className="h-4 w-4" />

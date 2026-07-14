@@ -201,7 +201,8 @@ exports.submitLog = async (req, res) => {
       photo_url: photoUrl,
       latitude: latNum,
       longitude: lngNum,
-      is_inside_geofence: isInsideGeofence
+      is_inside_geofence: isInsideGeofence,
+      distance_meters: Math.round(distance)
     });
 
     await newLog.save();

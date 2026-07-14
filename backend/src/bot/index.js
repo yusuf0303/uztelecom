@@ -253,9 +253,10 @@ const sendGroupAttendanceNotification = async (log, user, branch) => {
     const typeLabel = log.type === 'check_in' ? 'Ish boshladi 🟢' : 
                       log.type === 'lunch_out' ? 'Tushlikka chiqdi 🟡' :
                       log.type === 'lunch_in' ? 'Tushlikdan qaytdi 🔵' : 'Ishni tugatdi 🔴';
+    const distanceM = log.distance_meters || 0;
     const geofenceText = log.is_inside_geofence 
-      ? '🟢 Filial hududida' 
-      : '⚠️ Filialdan tashqarida!';
+      ? `🟢 Filial hududida (${distanceM}m)` 
+      : `⚠️ Filialdan tashqarida! (${distanceM}m)`;
 
     const caption = `<b>📊 Davomomat xabari:</b>\n\n` +
                     `👤 <b>Xodim:</b> ${user.full_name}\n` +
@@ -263,7 +264,8 @@ const sendGroupAttendanceNotification = async (log, user, branch) => {
                     `📍 <b>Filial:</b> ${branch.name}\n` +
                     `⏱ <b>Hodisa:</b> ${typeLabel}\n` +
                     `📅 <b>Sana/Vaqt:</b> ${dateFormatted} ${timeFormatted}\n` +
-                    `🗺 <b>Geozona:</b> ${geofenceText}`;
+                    `🗺 <b>Geozona:</b> ${geofenceText}\n\n` +
+                    `📍 <b>Joylashuv:</b> <a href="https://www.google.com/maps?q=${log.latitude},${log.longitude}">Google Xaritada ko'rish 🗺</a>`;
 
     // Send photo if it exists
     if (log.photo_url) {
